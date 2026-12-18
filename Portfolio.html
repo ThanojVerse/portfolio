@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanoj Etteri — 3D Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #03060f;
+  --ink: #f3f6fc;
+  --mut: #8f9bb3;
+  --cyan: #6df5ff;
+  --vio: #8a6cff;
+  --pink: #ff59d6;
+  --line: rgba(255,255,255,.1);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.7 "DM Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+}
+
+.neb {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(109,245,255,.12),transparent 30%),
+    radial-gradient(circle at 85% 35%,rgba(138,108,255,.15),transparent 32%),
+    radial-gradient(circle at 55% 95%,rgba(255,89,214,.08),transparent 30%);
+}
+
+/* LOADING SCREEN */
+
+#boot {
+  position: fixed;
+  inset: 0;
+  background: #020309;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  transition: opacity .9s, visibility .9s;
+}
+
+#boot.done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ring {
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(109,245,255,.4);
+  position: relative;
+  animation: sp 4s linear infinite;
+}
+
+.ring:before,
+.ring:after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(138,108,255,.4);
+  border-radius: 50%;
+  animation: sp 2.5s linear reverse infinite;
+}
+
+.ring:after {
+  inset: 38px;
+  border-color: rgba(255,89,214,.4);
+}
+
+@keyframes sp {
+  to { transform: rotate(360deg); }
+}
+
+#boot b {
+  font: 700 13px "Space Grotesk";
+  letter-spacing: 5px;
+}
+
+#boot small {
+  display: block;
+  color: #5f6a82;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+/* NAVIGATION */
+
+nav {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1100px,92%);
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  background: rgba(3,6,15,.6);
+  backdrop-filter: blur(18px);
+  border-radius: 16px;
+  z-index: 100;
+  transition: transform .4s;
+}
+
+nav.hide {
+  transform: translate(-50%,-160%);
+}
+
+.brand {
+  font: 700 16px "Space Grotesk";
+}
+
+.brand i {
+  color: var(--cyan);
+  font-style: normal;
+}
+
+.nl {
+  display: flex;
+  gap: 22px;
+  font-size: 13px;
+  color: #a3aec4;
+}
+
+.nl a:hover { color: white; }
+
+.cta {
+  background: var(--cyan);
+  color: #061018;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+
+@media(max-width:760px) {
+  .nl { display: none; }
+}
+
+/* COMMON */
+
+.wrap {
+  width: min(1100px,90%);
+  margin: auto;
+}
+
+section {
+  padding: 110px 0;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  padding-top: 80px;
+  padding-bottom: 0;
+}
+
+.tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+h1 {
+  font: 700 clamp(54px,10vw,120px)/.88 "Space Grotesk";
+  letter-spacing: -.05em;
+  margin: 18px 0 24px;
+}
+
+h1 em {
+  font-style: normal;
+  background: linear-gradient(100deg,#fff 10%,var(--cyan) 50%,#a68cff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lede {
+  max-width: 540px;
+  color: #a2adc4;
+  font-size: 17px;
+}
+
+.btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.btn {
+  padding: 13px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: 14px;
+  transition: transform .25s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+.pri {
+  background: linear-gradient(100deg,var(--cyan),#9e8aff);
+  color: #061018;
+  border: 0;
+}
+
+.stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.stats b {
+  display: block;
+  font: 700 26px "Space Grotesk";
+}
+
+.stats span {
+  color: #6e7a92;
+  font-size: 13px;
+}
+
+@media(max-width:860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 110px;
+  }
+
+  .hero>div:last-child {
+    display: none;
+  }
+}
+
+/* HEADINGS */
+
+h2 {
+  font: 700 clamp(38px,6vw,68px)/.95 "Space Grotesk";
+  letter-spacing: -.04em;
+  margin: 8px 0 40px;
+}
+
+/* GLASS CARDS */
+
+.glass {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  backdrop-filter: blur(16px);
+  border-radius: 22px;
+  padding: 28px;
+  transition: transform .15s,border-color .3s;
+}
+
+.glass:hover {
+  border-color: rgba(109,245,255,.3);
+}
+
+.g2 {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+}
+
+.g3 {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+}
+
+.glass h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.glass p {
+  margin: 0;
+  color: var(--mut);
+  font-size: 15px;
+}
+
+.sig {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font: 700 16px "Space Grotesk";
+  color: #061018;
+  background: linear-gradient(135deg,var(--cyan),var(--vio));
+  margin-bottom: 18px;
+}
+
+.glass:nth-child(2) .sig {
+  background: linear-gradient(135deg,var(--vio),var(--pink));
+}
+
+.glass:nth-child(3) .sig {
+  background: linear-gradient(135deg,#ff8d3c,var(--pink));
+}
+
+.facts {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+  font-size: 15px;
+  color: var(--mut);
+}
+
+.facts b { color: #dfe7fa; }
+
+/* CERTIFICATIONS */
+
+.cert {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.cert i {
+  font: 700 13px "Space Grotesk";
+  color: var(--cyan);
+  font-style: normal;
+  min-width: 30px;
+}
+
+.cert h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.cert p { font-size: 13px; }
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s,transform .8s;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* CONTACT */
+
+.big {
+  font: 700 clamp(22px,4vw,40px) "Space Grotesk";
+  color: var(--cyan);
+  word-break: break-all;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 60px 0 50px;
+  text-align: center;
+  color: #66728a;
+  font-size: 14px;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    animation: none!important;
+    transition: none!important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+
+<div id="boot">
+  <div>
+    <div class="ring"></div>
+    <b>THANOJ ETTERI</b>
+    <small>INITIALIZING PORTFOLIO</small>
+  </div>
+</div>
+
+<div class="neb"></div>
+<canvas id="gl"></canvas>
+
+<!-- NAVIGATION -->
+
+<nav id="nav">
+  <a class="brand" href="#home">THANOJ<i>.</i>DEV</a>
+
+  <div class="nl">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certs">Certifications</a>
+  </div>
+
+  <a class="cta" href="#contact">Contact me</a>
+</nav>
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="hero wrap">
+
+  <div class="reveal">
+
+    <div class="tag">
+      B.TECH CSE · INTERNSHIP APPLICANT
+    </div>
+
+    <h1>
+      THANOJ<br>
+      <em>ETTERI</em>
+    </h1>
+
+    <p class="lede">
+      Second-year Computer Science student at Aditya University.
+      I build with Python, C++ and SQL, and I'm looking for an
+      internship in software development and data analysis.
+    </p>
+
+    <div class="btns">
+      <a class="btn pri" href="#projects">See my projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+
+    <div class="stats">
+      <div>
+        <b>2nd</b>
+        <span>year B.Tech</span>
+      </div>
+
+      <div>
+        <b>2</b>
+        <span>academic projects</span>
+      </div>
+
+      <div>
+        <b>9</b>
+        <span>certifications</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div></div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="wrap">
+
+    <div class="tag">ABOUT</div>
+    <h2>Learning by building.</h2>
+
+    <div class="g2">
+
+      <article class="glass reveal">
+        <h3>Thanoj Etteri</h3>
+
+        <p>
+          I'm studying Computer Science and Engineering and building
+          a base in programming and databases. I want practical
+          experience, and I keep learning software development
+          and data analysis. I learn quickly, stay self-motivated
+          and work well in a team.
+        </p>
+      </article>
+
+      <article class="glass reveal">
+        <h3>Education</h3>
+
+        <p>
+          B.Tech, Computer Science and Engineering,
+          Aditya University, Surampalem.
+          Expected graduation 2029.
+        </p>
+
+        <div class="facts">
+          <div><b>Intermediate (MPC)</b> — 91.8%</div>
+          <div><b>SSC</b> — 84%</div>
+          <div><b>Location</b> — Karvetinagaram, Andhra Pradesh</div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <div class="wrap">
+
+    <div class="tag">SKILLS</div>
+    <h2>Technical stack.</h2>
+
+    <div class="g3">
+
+      <article class="glass reveal">
+        <div class="sig">C++</div>
+        <h3>Programming</h3>
+        <p>C, C++ and Python fundamentals.</p>
+      </article>
+
+      <article class="glass reveal">
+        <div class="sig">SQL</div>
+        <h3>Databases</h3>
+        <p>SQL and DBMS fundamentals.</p>
+      </article>
+
+      <article class="glass reveal">
+        <div class="sig">DV</div>
+        <h3>Data</h3>
+        <p>Jupyter Notebook and data visualization fundamentals.</p>
+      </article>
+
+      <article class="glass reveal">
+        <div class="sig">AG</div>
+        <h3>Practices</h3>
+        <p>Agile software engineering and prompt engineering.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+  <div class="wrap">
+
+    <div class="tag">PROJECTS</div>
+    <h2>Academic work.</h2>
+
+    <div class="g2">
+
+      <article class="glass reveal">
+        <div class="sig">FX</div>
+        <h3>Forex Market Data Analysis and Visualization System</h3>
+
+        <p>
+          Organizes and analyzes forex market data,
+          then shows the patterns through visualizations.
+        </p>
+      </article>
+
+      <article class="glass reveal">
+        <div class="sig">DB</div>
+        <h3>Library Management System</h3>
+
+        <p>
+          A DBMS project covering books, student records,
+          issue and return tracking, entities,
+          relationships and tables.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+
+<section id="certs">
+  <div class="wrap">
+
+    <div class="tag">CERTIFICATIONS</div>
+    <h2>Credentials.</h2>
+
+    <div class="g2">
+
+      <article class="glass cert reveal">
+        <i>PY</i>
+        <div>
+            <a href="C:\Users\E thanoj\OneDrive\Desktop\b.tech certificates\cisco_py.jpeg" target="_blank">
+          <h3>Python Essentials 1</h3>
+          <p>Cisco Networking Academy / Aditya University</p>
+        </a>
+        </div>
+      </article>
+
+      <article class="glass cert reveal">
+        <i>C</i>
+        <div>
+            <a href="C:\Users\E thanoj\OneDrive\Desktop\b.tech certificates\cisco_c.jpeg" target="_blank">
+          <h3>C Essentials 1</h3>
+          <p>Cisco Networking Academy / Aditya University</p>
+            </a>
+        </div>
+      </article>
+
+      <article class="glass cert reveal">
+        <i>C++</i>
+        <div>
+            <a href="C:\Users\E thanoj\OneDrive\Desktop\b.tech certificates\c++.jpeg" target="_blank">
+          <h3>C++ Fundamentals</h3>
+          <p>Infosys Springboard</p>
+            </a>
+        </div>
+      </article>
+
+      <article class="glass cert reveal">
+        <i>GG</i>
+        <div>
+          
+          <a href="C:\Users\E thanoj\OneDrive\Desktop\b.tech certificates\google_foundations.jpeg" target="_blank">
+          <h3>Foundations: Data, Data, Everywhere</h3>
+          <p>Google / Coursera</p>
+          </a>
+        </div>
+      </article>
+
+      <article class="glass cert reveal">
+        <i>IBM</i>
+        <div>
+          <a href="C:\Users\E thanoj\OneDrive\Desktop\b.tech certificates\IBM_DST.jpeg" target="_blank">
+          <h3>What is Data Science?</h3>
+          <p>IBM / Coursera</p>
+          </a>
+        </div>
+      </article>
+
+      <article class="glass cert reveal">
+        <i>DB_1</i>
+        <div>
+          <a href="C:\Users\E thanoj\OneDrive\Desktop\b.tech certificates\cos_Dbms.jpeg" target="_blank">
+          <h3>Database Management Systems</h3>
+          <p>Aditya University / Coursera</p>
+        </a>
+        </div>
+      </article>
+
+      <article class="glass cert reveal">
+        <i>ASE</i>
+        <div>
+          <a href="C:\Users\E thanoj\OneDrive\Desktop\b.tech certificates\cos_Ase.jpeg" target="_blank">
+          <h3>Agile Software Engineering</h3>
+          <p>Aditya University / Coursera</p>
+        </a>
+        </div>
+      </article>
+
+      <article class="glass cert reveal">
+        <i>ADPE</i>
+        <div>
+          <a href="C:\Users\E thanoj\OneDrive\Desktop\b.tech certificates\cos_Apee.jpeg" target="_blank">
+          <h3>Advanced Prompt Engineering for Everyone</h3>
+          <p>Aditya University / Coursera</p>
+        </a>
+        </div>
+      </article>
+
+      <article class="glass cert reveal">
+        <i>PE</i>
+        <div>
+          <a href="C:\Users\E thanoj\OneDrive\Desktop\b.tech certificates\cos_Pe.jpeg" target="_blank">
+          <h3>Prompt Engineering for ChatGPT</h3>
+          <p>Aditya University / Coursera</p>
+        </a>
+        </div>
+      </article>
+
+       <article class="glass cert reveal">
+        <i>DB_2</i>
+        <div>
+          <a href="C:\Users\E thanoj\OneDrive\Desktop\b.tech certificates\oracle_dbms.jpeg" target="_blank">
+          <h3>Database Management Systems</h3>
+          <p>Aditya University / Oracle Academy</p>
+        </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="wrap" style="text-align:center">
+
+    <div class="tag">CONTACT</div>
+    <h2>Let's connect.</h2>
+
+    <p style="color:var(--mut);margin:0 0 20px">
+      Open to internships. Email is the quickest way to reach me.
+    </p>
+
+    <a class="big" href="mailto:etterithanoj31@gmail.com">
+      etterithanoj31@gmail.com
+    </a>
+
+    <div class="btns" style="justify-content:center;margin-top:28px">
+
+      <a class="btn" href="tel:+916305178031">
+        6305178031
+      </a>
+
+      <a class="btn" href="https://github.com/etterithanoj" target="_blank">
+        GitHub
+      </a>
+
+      <a class="btn" href="https://linkedin.com/in/etterithanoj" target="_blank">
+        LinkedIn
+      </a>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © Thanoj Etteri
+</footer>
+
+<!-- THREE.JS -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+
+// LOADING SCREEN
+
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("boot").classList.add("done");
+  }, 800);
+});
+
+
+// 3D BACKGROUND
+
+try {
+
+  const canvas = document.getElementById("gl");
+
+  const R = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true
+  });
+
+  R.setPixelRatio(Math.min(devicePixelRatio, 1.8));
+  R.setSize(innerWidth, innerHeight);
+
+  const S = new THREE.Scene();
+
+  const C = new THREE.PerspectiveCamera(
+    48,
+    innerWidth / innerHeight,
+    0.1,
+    100
+  );
+
+  const G = new THREE.Group();
+  S.add(G);
+
+  function place() {
+
+    const w = innerWidth > 860;
+
+    G.position.x = w ? 2.6 : 0;
+    G.position.y = w ? 0 : 1.2;
+
+    G.scale.setScalar(w ? 1 : 0.7);
+
+    C.position.z = 7;
+  }
+
+  place();
+
+
+  // PARTICLES
+
+  const N = 4200;
+
+  const pos = new Float32Array(N * 3);
+  const col = new Float32Array(N * 3);
+
+  for (let i = 0; i < N; i++) {
+
+    const th = Math.random() * 6.2832;
+    const ph = Math.acos(2 * Math.random() - 1);
+
+    const r = 2.05 + (Math.random() - 0.5) * 0.12;
+
+    const x = r * Math.sin(ph) * Math.cos(th);
+    const y = r * Math.cos(ph);
+    const z = r * Math.sin(ph) * Math.sin(th);
+
+    pos.set([x, y, z], i * 3);
+
+    const t = (y / r + 1) / 2;
+
+    col.set([
+      0.25 + 0.4 * t,
+      0.8 + 0.15 * (1 - t),
+      1
+    ], i * 3);
+  }
+
+  const pg = new THREE.BufferGeometry();
+
+  pg.setAttribute(
+    "position",
+    new THREE.BufferAttribute(pos, 3)
+  );
+
+  pg.setAttribute(
+    "color",
+    new THREE.BufferAttribute(col, 3)
+  );
+
+  const pts = new THREE.Points(
+    pg,
+    new THREE.PointsMaterial({
+      size: 0.02,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.8,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    })
+  );
+
+  G.add(pts);
+
+
+  // CENTRAL SPHERE
+
+  const core = new THREE.Mesh(
+    new THREE.SphereGeometry(1.28, 48, 48),
+    new THREE.MeshBasicMaterial({
+      color: 0x101d49,
+      transparent: true,
+      opacity: 0.55
+    })
+  );
+
+  G.add(core);
+
+
+  // ROTATING RINGS
+
+  const cols = [
+    0x66f7ff,
+    0x8a6cff,
+    0xff59d6
+  ];
+
+  const rings = [];
+
+  for (let i = 0; i < 5; i++) {
+
+    const m = new THREE.Mesh(
+      new THREE.TorusGeometry(
+        2.25 + i * 0.13,
+        0.008 + (i % 2) * 0.006,
+        8,
+        160
+      ),
+
+      new THREE.MeshBasicMaterial({
+        color: cols[i % 3],
+        transparent: true,
+        opacity: 0.5,
+        blending: THREE.AdditiveBlending
+      })
+    );
+
+    m.rotation.set(
+      Math.random() * 3,
+      Math.random() * 3,
+      Math.random() * 3
+    );
+
+    m.userData.s =
+      (0.0008 + Math.random() * 0.0015) *
+      (i % 2 ? -1 : 1);
+
+    G.add(m);
+    rings.push(m);
+  }
+
+
+  // SATELLITES
+
+  const sats = [];
+
+  for (let i = 0; i < 16; i++) {
+
+    const s = new THREE.Mesh(
+      new THREE.SphereGeometry(
+        0.04 + Math.random() * 0.025,
+        10,
+        10
+      ),
+
+      new THREE.MeshBasicMaterial({
+        color: cols[i % 3]
+      })
+    );
+
+    s.userData = {
+      a: Math.random() * 6.28,
+      r: 2.5 + Math.random() * 0.65,
+      h: (Math.random() - 0.5) * 1.7,
+      s: 0.0015 + Math.random() * 0.0025
+    };
+
+    G.add(s);
+    sats.push(s);
+  }
+
+
+  // WIREFRAME SHELL
+
+  const shell = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(2.45, 2),
+
+    new THREE.MeshBasicMaterial({
+      color: 0x8a6cff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.06
+    })
+  );
+
+  G.add(shell);
+
+
+  // MOUSE INTERACTION
+
+  let mx = 0;
+  let my = 0;
+  let tx = 0;
+  let ty = 0;
+
+  const still = matchMedia(
+    "(prefers-reduced-motion:reduce)"
+  ).matches;
+
+  addEventListener("pointermove", e => {
+
+    mx = e.clientX / innerWidth - 0.5;
+    my = e.clientY / innerHeight - 0.5;
+
+  });
+
+
+  // RESPONSIVE RESIZE
+
+  addEventListener("resize", () => {
+
+    C.aspect = innerWidth / innerHeight;
+    C.updateProjectionMatrix();
+
+    R.setSize(innerWidth, innerHeight);
+
+    place();
+
+  });
+
+
+  // SCROLL INTERACTION
+
+  addEventListener("scroll", () => {
+    G.userData.sy = scrollY;
+  }, { passive: true });
+
+
+  // ANIMATION LOOP
+
+  (function loop(t) {
+
+    requestAnimationFrame(loop);
+
+    tx += (mx - tx) * 0.04;
+    ty += (my - ty) * 0.04;
+
+    if (!still) {
+
+      G.rotation.y += 0.0014;
+
+      pts.rotation.y -= 0.0005;
+
+      shell.rotation.x -= 0.0005;
+
+      rings.forEach(r => {
+        r.rotation.z += r.userData.s;
+      });
+
+      sats.forEach(s => {
+
+        const d = s.userData;
+
+        d.a += d.s;
+
+        s.position.set(
+          Math.cos(d.a) * d.r,
+          Math.sin(d.a * 1.4) * 0.55 + d.h,
+          Math.sin(d.a) * d.r
+        );
+
+      });
+
+      core.scale.setScalar(
+        1 + 0.03 * Math.sin(t * 0.0015)
+      );
+
+    }
+
+    G.rotation.x =
+      ty * 0.5 + (G.userData.sy || 0) * 0.0004;
+
+    G.rotation.z = tx * 0.15;
+
+    G.position.y += (
+      (innerWidth > 860 ? 0 : 1.2) -
+      (G.userData.sy || 0) * 0.0012 -
+      G.position.y
+    ) * 0.05;
+
+    R.render(S, C);
+
+  })(0);
+
+} catch (e) {
+  console.error("3D animation unavailable:", e);
+}
+
+
+// SCROLL REVEAL
+
+const io = new IntersectionObserver(
+  entries => {
+
+    entries.forEach(e => {
+
+      if (e.isIntersecting) {
+        e.target.classList.add("show");
+      }
+
+    });
+
+  },
+  { threshold: 0.1 }
+);
+
+document.querySelectorAll(".reveal").forEach(el => {
+  io.observe(el);
+});
+
+
+// NAVIGATION HIDE ON SCROLL
+
+let last = 0;
+
+const nav = document.getElementById("nav");
+
+addEventListener("scroll", () => {
+
+  const y = scrollY;
+
+  nav.classList.toggle(
+    "hide",
+    y > last && y > 150
+  );
+
+  last = y;
+
+}, { passive: true });
+
+
+// 3D GLASS CARD EFFECT
+
+document.querySelectorAll(".glass").forEach(el => {
+
+  el.addEventListener("pointermove", e => {
+
+    const r = el.getBoundingClientRect();
+
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+
+    el.style.transform =
+      `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 8}deg) translateY(-4px)`;
+
+  });
+
+  el.addEventListener("pointerleave", () => {
+    el.style.transform = "";
+  });
+
+});
+
+</script>
+
+</body>
+</html>
